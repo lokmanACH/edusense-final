@@ -110,9 +110,9 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="w-full py-24 overflow-hidden relative">
+    <section className="w-full h-screen flex items-center justify-center overflow-hidden relative">
 
-      {/* Canvas dot grid — replaces CSS backgroundImage */}
+      {/* Canvas dot grid */}
       <canvas
         ref={canvasRef}
         className="pointer-events-none absolute inset-0 w-full h-full"
@@ -120,9 +120,9 @@ export default function HeroSection() {
       />
 
       {/* Soft vignette overlay */}
-      <div className="pointer-events-none absolute inset-0" style={{ zIndex: 1 }} />
+      <div className="pointer-events-none absolute inset-0 z-10" />
 
-      <div className="container mx-auto px-6 flex flex-col items-center text-center gap-10 relative" style={{ zIndex: 2 }}>
+      <div className="container mx-auto px-6 flex flex-col items-center text-center gap-10 relative z-20">
 
         {/* BADGE */}
         <span className="text-primary font-medium tracking-wide uppercase text-sm bg-white px-3 py-1 rounded-lg">
@@ -131,15 +131,15 @@ export default function HeroSection() {
 
         {/* HEADING */}
         <h1 className="text-5xl md:text-6xl font-bold tracking-tighttext-foreground max-w-2xl bg-white px-4 py-2 rounded-lg">
-            Make sense of your{" "} <br />
+            Learning now makes sense {" "} <br />
           <span className="bg-linear-to-r from-primary to-secondary text-secondary bg-clip-text">
-            entire curriculum
+            with EduSense
           </span>
         </h1>
 
         {/* SUB-COPY */}
         <p className="text-xl text-foreground/80 max-w-xl bg-white px-4 py-2 rounded-lg">
-          Turn articles into insights and exams into understanding.
+          Turn exams into insights & understanding.
           EduSense decodes complex documents to help you <strong>extract concepts </strong> 
           and <strong>automate feedback</strong> in seconds.
         </p>

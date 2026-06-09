@@ -1,6 +1,6 @@
 import { Brain, ShieldCheck, Zap } from "lucide-react";
 import Image from "next/image";
-import about_pic from "@/public/images/about_pic.png";
+import why_pic from "@/public/images/why_pic.png";
 
 export default function WhyChooseUs() {
   return (
@@ -72,11 +72,11 @@ export default function WhyChooseUs() {
           <div className="absolute top-0 -right-16 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-16 -left-12 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
 
-          <div className="relative z-10 w-full">
+          <div className="relative z-10 w-full flex justify-center">
             <Image 
-              src={about_pic} 
+              src={why_pic} 
               alt="EduSense AI grading system visualization" 
-              className="w-full h-full object-cover rounded-2xl"
+              className="w-[60%] h-auto object-cover rounded-2xl"
             />
           </div>
         </div>

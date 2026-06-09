@@ -625,7 +625,7 @@ async function request<T = unknown>(path: string, options: RequestOptions = {}):
       subject: body.subject || "General",
       description: body.description || "Mock class created locally.",
       code: uid("CLS").slice(0, 8).toUpperCase(),
-      color: body.color || bannerColors[0],
+      color: body.color || BANNER_COLORS[0],
       teacherId: user._id,
       studentCount: 0,
       sectionCount: 0,

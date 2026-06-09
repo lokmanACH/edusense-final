@@ -8,7 +8,7 @@ import Button from "@/components/UI/Button";
 import api from "@/lib/api";
 import { saveAuth } from "@/lib/auth";
 import googleIcon from "@/public/google.svg";
-
+// ok
 export default function SignupForm() {
   const router = useRouter();
   const [step, setStep] = useState(1); // 1: Info, 2: OTP

@@ -17,7 +17,7 @@ import CardSVG from '@/components/UI/CardSVG';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// "large" = above 1280px (xl), "small" = 1280px and below (laptops included)
+// this is to change the svg 
 const LG_BREAKPOINT = 1280;
 
 const How = () => {
@@ -31,7 +31,7 @@ const How = () => {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    // ── Card entrance animations (bottom → top + scale up) ─────────
+    // cards animation
     const cards = gsap.utils.toArray<HTMLElement>(".card-wrapper");
     cards.forEach((card) => {
       gsap.fromTo(
@@ -52,7 +52,7 @@ const How = () => {
       );
     });
 
-    // ── Responsive SVG path animation ──────────────────────────────
+    // gsap svg path
     let pathScrollTrigger: ScrollTrigger | null = null;
 
     const initActivePath = () => {
@@ -154,7 +154,7 @@ const How = () => {
             <CardSVG className="card">
               <span className="text-secondary text-sm font-semibold">STEP 01</span>
               <h2 className="text-2xl font-bold text-foreground">Upload & Detect Structure</h2>
-              <p className="text-foreground/70">Upload scanned exam papers. EduSense detects layout elements such as questions, tables, and answer regions before processing.</p>
+              <p className="text-foreground/70">Upload scanned exam papers. EduSense detects layout elements such as texts, tables, and math regions before processing.</p>
             </CardSVG>
           </div>
           <div className="img-wrapper flex-1">

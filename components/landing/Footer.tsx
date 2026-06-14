@@ -3,6 +3,7 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 import Image from "next/image";
 import logo_icon from "@/public/images/logo_icon.png";
+import Link from "next/link";
 
 export default function Footer() {
   const date = new Date();
@@ -33,7 +34,7 @@ export default function Footer() {
           preserveAspectRatio="none"
         >
           <path
-            fill="#FCFCFB" // soft green (secondary tone)
+            fill="#FCFCFB" // backgroud color to wave
             d="M0,256L34.3,245.3C68.6,235,137,213,206,213.3C274.3,213,343,235,411,250.7C480,267,549,277,617,240C685.7,203,754,117,823,106.7C891.4,96,960,160,1029,170.7C1097.1,181,1166,139,1234,112C1302.9,85,1371,75,1406,69.3L1440,64L1440,0L0,0Z"
           ></path>
         </svg>
@@ -49,7 +50,7 @@ export default function Footer() {
             {/* Brand */}
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                {/* <Image src={logo_icon} alt="EduSense Logo" className="w-12 h-12" /> */}
+                <Image src={logo_icon} alt="EduSense Logo" className="w-12 h-12" />
                 <h3 className="text-3xl font-semibold text-white">EduSense</h3>
               </div>
               <p className="text-white/70 text-sm leading-relaxed max-w-sm">
@@ -63,18 +64,15 @@ export default function Footer() {
               <h3 className="text-lg font-semibold text-white">Quick Links</h3>
               <ul className="space-y-2">
                 {[
-                  { label: "Home", id: "hero" },
-                  { label: "Features", id: "features" },
-                  { label: "Why EduSense", id: "why" },
-                  { label: "FAQ", id: "faq" },
+                  { label: "Home", href: "/" },
+                  { label: "Demo", href: "/demo" },
+                  { label: "Pricing", href: "/pricing" },
+                  { label: "Contact", href: "/contact" },
                 ].map((link, i) => (
                   <li key={i}>
-                    <button
-                      onClick={() => scrollToSection(link.id)}
-                      className="text-white/70 hover:text-secondary transition text-sm"
-                    >
+                    <Link href={link.href} className="text-white/70 hover:text-secondary transition text-sm">
                       {link.label}
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Button from "../UI/Button";
+import logo_icon from "@/public/images/logo_icon.png";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -45,8 +46,7 @@ const Navbar = () => {
           className="flex items-center gap-2 hover:cursor-pointer"
           onClick={() => window.location.href = "/"}
         >
-          {/* <Image src={logo_icon} alt="Logo Icon" width={40} height={60} className="w-8 h-auto md:w-10" />
-          <Image src={logo_name} alt="Logo Name" width={120} height={120} className="w-20 h-auto md:w-28" /> */}
+          <Image src={logo_icon} alt="Logo Icon" width={40} height={60} className="w-auto h-auto" />
           <span className="text-2xl font-bold text-secondary">EduSense</span>
         </div>
 

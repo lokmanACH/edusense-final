@@ -4,7 +4,7 @@
 :root {
   /* palette variables */
   --background: #FCFCFB; /* Parchment */
-  --foreground: #334155; /* Slate Gray used for body text/icons */
+  --foreground: #334155; /* Slate Gray */
   --primary: #242d3a;
   --secondary: #10B981; /* Sage Emerald */
   --accent: #f1b74a; /* Amber Gold */

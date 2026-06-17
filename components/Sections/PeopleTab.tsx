@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import {
-  Plus, MoreVertical, X, Award, Calendar, CheckCircle,
+  MoreVertical, X, Award, Calendar, CheckCircle,
   AlertCircle, TrendingUp, UserPlus, ShieldCheck, User,
   ExternalLink, Download, Loader2, FileText, Users, BookOpen
 } from "lucide-react";
@@ -28,6 +28,7 @@ interface PeopleTabProps {
 export default function PeopleTab({ cls, classId }: PeopleTabProps) {
   const [students, setStudents] = useState<Student[]>([]);
   const [filterType, setFilterType] = useState<"all" | "real" | "local">("all");
+  const [searchTerm, setSearchTerm] = useState("");
   const [showAddModal, setShowAddModal] = useState(false);
   const [newName, setNewName] = useState("");
   const [newEmail, setNewEmail] = useState("");
@@ -41,9 +42,18 @@ export default function PeopleTab({ cls, classId }: PeopleTabProps) {
   const [isDownloading, setIsDownloading] = useState(false);
 
   const filteredStudents = useMemo(() => {
-    if (filterType === "all") return students;
-    return students.filter(s => s.type === filterType);
-  }, [students, filterType]);
+    const studentList = filterType === "all"
+      ? students
+      : students.filter(s => s.type === filterType);
+
+    if (!searchTerm.trim()) return studentList;
+
+    const lowerCasedSearch = searchTerm.toLowerCase();
+    return studentList.filter((student) =>
+      student.name.toLowerCase().includes(lowerCasedSearch) ||
+      student.email.toLowerCase().includes(lowerCasedSearch)
+    );
+  }, [students, filterType, searchTerm]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -124,22 +134,16 @@ export default function PeopleTab({ cls, classId }: PeopleTabProps) {
 
       {/* Filter & Actions Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-primary/10 rounded-2xl p-4 shadow-sm">
-        <div className="flex items-center gap-1 bg-primary/2 p-1 rounded-xl w-full sm:w-auto">
-          {(["all", "real", "local"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => setFilterType(t)}
-              className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all uppercase tracking-widest ${
-                filterType === t
-                  ? "bg-white text-secondary shadow-sm border border-secondary/10"
-                  : "text-primary/40 hover:text-primary/60"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="">
+            <input
+              type="text"
+              placeholder="Search students..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="bg-white border border-primary/20 focus:border-secondary/40 focus:ring-2 focus:ring-secondary/20 placeholder:text-primary/40 text-sm font-bold text-primary focus:outline-none py-1.5 px-3 rounded-lg"
+            />
+          </div>
           <Button variant="outline" className="text-xs flex-1 sm:flex-none">Invite</Button>
           <Button variant="primary" onClick={() => setShowAddModal(true)} className="text-xs flex-1 sm:flex-none">
             <UserPlus size={12} /> Add Local
@@ -175,15 +179,6 @@ export default function PeopleTab({ cls, classId }: PeopleTabProps) {
                     <p className="text-sm font-bold text-primary group-hover:text-secondary transition-colors truncate">
                       {student.name}
                     </p>
-                    {student.type === "real" ? (
-                      <div className="flex items-center gap-1 bg-green-50 text-[10px] text-green-600 px-1.5 py-0.5 rounded-md border border-green-100 font-bold shrink-0">
-                        <ShieldCheck size={10} /> Real
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-1 bg-amber-50 text-[10px] text-amber-600 px-1.5 py-0.5 rounded-md border border-amber-100 font-bold shrink-0">
-                        <User size={10} /> Local
-                      </div>
-                    )}
                   </div>
                   <p className="text-xs text-primary/40 truncate">{student.email}</p>
                 </div>
@@ -393,16 +388,16 @@ export default function PeopleTab({ cls, classId }: PeopleTabProps) {
                 >
                   Close
                 </Button>
-                <button
+                <Button
                   onClick={handleDownloadFullReport}
+                  className="text-xs"
                   disabled={isDownloading || !selectedStudent?.id}
-                  className="flex items-center gap-2 bg-secondary text-white font-bold text-xs py-2 px-5 rounded-xl shadow-lg shadow-secondary/25 hover:bg-secondary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
                 >
                   {isDownloading
                     ? <><Loader2 size={14} className="animate-spin" /> Generating...</>
                     : <><Download size={14} /> Full Report</>
                   }
-                </button>
+                </Button>
               </div>
             </div>
           </div>

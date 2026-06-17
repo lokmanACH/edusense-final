@@ -61,17 +61,16 @@ export default function DemoPage() {
       <section className="relative h-full">
 
         {/* Sticky container */}
-        <div className="sticky top-0 h-screen flex items-center justify-center">
+        <div className="sticky top-0 h-1/2 flex items-center justify-center">
 
           <div
             ref={videoRef}
-            className="w-[80%] h-[70vh] bg-black overflow-hidden shadow-2xl"
+            className="w-full h-auto shadow-2xl"
           >
             <video
-              src="/videos/Rick_Roll.mp4"
+              src="/videos/EduSense_video.mp4"
               autoPlay
-              muted
-              loop
+              controls
               className="w-full h-full object-cover"
             />
           </div>

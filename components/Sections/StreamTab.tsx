@@ -9,6 +9,7 @@ import {
 import { ChevronDown, ChevronUp } from "lucide-react";
 import Button from "@/components/UI/Button";
 import api from "@/lib/api";
+import RubricTable from "../UI/RubricTable";
 
 
 interface ImageFile {
@@ -394,7 +395,7 @@ export default function StreamTab({ cls, classId }: StreamTabProps) {
                         </div>
                         <div className="text-right">
                           <p className="text-[10px] font-black text-primary/30 uppercase tracking-widest">Class Avg</p>
-                          <p className="text-xl font-black text-secondary">84.2%</p>
+                          <p className="text-xl font-black text-secondary">14.2</p>
                         </div>
                       </div>
 
@@ -538,6 +539,17 @@ export default function StreamTab({ cls, classId }: StreamTabProps) {
                     </div>
                   </div>
 
+                  {/* Rubric Evaluation */}
+                  <div>
+                    <div className="border-t border-primary/10 pt-5 space-y-3">
+                      <p className="text-xs font-bold text-primary/40 uppercase tracking-widest">Rubric Evaluation</p>
+                      <RubricTable
+                        onChange={(rows) => console.log("rubric updated", rows)}
+                      />
+                  </div>
+                  </div>
+
+
                   {/* ── Student Submissions Feed ── */}
                   {sectionAnswers.length > 0 && (
                     <div className="border-t border-primary/10 pt-5 space-y-4">
@@ -590,14 +602,6 @@ export default function StreamTab({ cls, classId }: StreamTabProps) {
                         <><Brain size={16} /> Analyze {sectionAnswers.length} Submission{sectionAnswers.length === 1 ? "" : "s"}</>
                       )}
                     </Button>
-                    {!isAnalyzed && (
-                      <div className="flex items-center gap-2 border border-accent/30 bg-accent/5 rounded-xl px-3 py-2">
-                        <Crown size={13} className="text-accent" />
-                        <span className="text-xs font-semibold text-primary/60">
-                          Bulk on <span className="text-accent font-bold">Pro</span>
-                        </span>
-                      </div>
-                    )}
                   </div>
                 </div>
               )}

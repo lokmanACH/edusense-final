@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect } from "react";
 import { 
-  Upload, FileText, Brain, Sparkles, Crown, X, 
+  Upload, FileText, Brain, Sparkles, Crown, X, BookOpen, 
   CheckCircle, Lightbulb, AlertTriangle, ChevronDown, 
   GraduationCap, Plus, Download, RotateCcw, Loader2
 } from "lucide-react";
@@ -315,6 +315,7 @@ export default function AnalysisPage() {
               </div>
             ) : (
               <div className="py-10 text-center">
+                <BookOpen size={24} className="text-primary/30 mx-auto mb-2" />
                 <p className="text-xs text-primary/30 font-bold italic">Select a section to view its reference answer key</p>
               </div>
             )}

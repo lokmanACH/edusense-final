@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Home, NotepadTextDashed, Package, User, LogOut, Menu, X } from "lucide-react";
+import { Home, NotepadTextDashed, Package, User, LogOut, Menu, X, School } from "lucide-react";
 import { getUser } from "@/lib/auth";
 
 const DashboardSidebar = () => {
   const user = getUser();
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const fullName = `${user?.firstName || ""} ${user?.lastName || ""}`.trim();
+  const initials = `${user?.firstName?.charAt(0) || ""}${user?.lastName?.charAt(0) || ""}`;
 
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
@@ -40,8 +42,13 @@ const DashboardSidebar = () => {
         
         {/* Username & avatar */}
         <Link href="/teacher/profile" className="flex items-center gap-3">
-          <span className="text-sm font-medium text-primary">John Doe</span>
-          <div className="w-8 h-8 rounded-full bg-gray-500/20 flex items-center justify-center text-primary font-bold">JD</div>
+          <div className="flex flex-col items-end leading-tight">
+            <span className="text-sm font-medium text-primary">{fullName || "Teacher"}</span>
+            <span className="text-[11px] text-primary/50">{user?.role || "teacher"}</span>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gray-500/20 flex items-center justify-center text-primary font-bold">
+            {initials || "T"}
+          </div>
         </Link>
       </div>
 
@@ -68,8 +75,13 @@ const DashboardSidebar = () => {
 
         {/* Username & avatar */}
         <Link href="/teacher/profile" className="hidden lg:flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-full bg-gray-500/20 flex items-center justify-center text-primary font-bold">{user?.firstName?.charAt(0) || ""}{user?.lastName?.charAt(0) || ""}</div>
-          <span className="font-medium text-primary">{user?.firstName || ""} {user?.lastName || ""}</span>
+          <div className="w-10 h-10 rounded-full bg-gray-500/20 flex items-center justify-center text-primary font-bold">
+            {initials || "T"}
+          </div>
+          <div className="min-w-0">
+            <span className="block font-medium text-primary truncate">{fullName || "Teacher"}</span>
+            <span className="block text-xs text-primary/50 truncate">{user?.email || "teacher@edusense.demo"}</span>
+          </div>
         </Link>
 
         {/* Navigation Links */}

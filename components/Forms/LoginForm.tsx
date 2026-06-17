@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Mail, Lock } from "lucide-react";
+import { ChevronUp, Loader2, Mail, Lock } from "lucide-react";
 import Button from "@/components/UI/Button";
 import api from "@/lib/api";
-import { saveAuth } from "@/lib/auth";
+import { MOCK_LOGIN_ACCOUNTS, saveAuth } from "@/lib/auth";
 import { useStore } from "@/store/useStore";
 import googleIcon from "@/public/google.svg";
 
@@ -20,6 +20,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isDemoMenuOpen, setIsDemoMenuOpen] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +42,7 @@ export default function LoginForm() {
         } else if (res.user.role === "student") {
           router.push("/student");
         } else {
-          router.push("/");
+          router.push("/admin");
         }
       }
     } catch (err: any) {
@@ -56,6 +57,55 @@ export default function LoginForm() {
       <div className="text-center space-y-2">
         <h1 className="text-3xl font-bold text-primary">Welcome Back</h1>
         <p className="text-primary/60">Log in to your EduSense account</p>
+      </div>
+
+      <div className="fixed bottom-5 right-5 z-50">
+        <div className="relative flex justify-end">
+          {isDemoMenuOpen && (
+            <div className="absolute bottom-14 right-0 w-70 rounded-2xl border border-primary/10 bg-white shadow-2xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-primary/10 bg-primary/5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary/40">Test login</p>
+                <p className="text-sm font-semibold text-primary">Choose a user to autofill</p>
+              </div>
+
+              <div className="p-2 space-y-2">
+                {MOCK_LOGIN_ACCOUNTS.map((account) => (
+                  <button
+                    key={account.label}
+                    type="button"
+                    onClick={() => {
+                      setEmail(account.user.email);
+                      setPassword(account.password);
+                      setIsDemoMenuOpen(false);
+                    }}
+                    className="w-full flex items-center justify-between gap-3 rounded-xl border border-primary/10 px-3 py-3 text-left hover:bg-secondary/5 hover:border-secondary/30 transition"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-primary truncate">{account.label}</p>
+                      <p className="text-xs text-primary/50 truncate">{account.user.email}</p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-primary/5 px-2.5 py-1 text-[11px] font-semibold text-primary/50">
+                      use
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="px-4 py-3 border-t border-primary/10 bg-primary/5">
+                <p className="text-[11px] text-primary/45">Password: demo123 for every demo user</p>
+              </div>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setIsDemoMenuOpen((open) => !open)}
+            className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-secondary/30 hover:shadow-xl hover:shadow-secondary/40 transition"
+          >
+            <span>Test login</span>
+            <ChevronUp className={`h-4 w-4 transition-transform ${isDemoMenuOpen ? "rotate-180" : ""}`} />
+          </button>
+        </div>
       </div>
 
       <form onSubmit={handleLogin} className="space-y-6">

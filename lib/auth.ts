@@ -2,30 +2,40 @@
  * auth.ts - Token and session helpers for the standalone mock frontend.
  */
 
+import { ADMIN, ALL_STUDENTS, TEACHERS } from "@/data/mockUsers";
+
 export const TOKEN_KEY = "edusense_token";
 export const USER_KEY = "edusense_user";
 
-const DEFAULT_TEACHER = {
-  _id: "teacher_demo_01",
-  firstName: "Sarah",
-  lastName: "Bennacer",
-  email: "teacher@edusense.demo",
-  role: "teacher",
-  roleId: "teacher_demo_01",
-  school: "University Constantine 2",
-  isRealUser: true,
-};
+export const MOCK_AUTH_USERS = {
+  teacher: { ...TEACHERS[0], roleId: TEACHERS[0]._id },
+  student: { ...ALL_STUDENTS[0], roleId: ALL_STUDENTS[0]._id },
+  admin: { ...ADMIN, roleId: ADMIN._id },
+} as const;
 
-const DEFAULT_STUDENT = {
-  _id: "student_demo_01",
-  firstName: "Ali",
-  lastName: "Ben Mohamed",
-  email: "student@edusense.demo",
-  role: "student",
-  roleId: "student_demo_01",
-  school: "University Constantine 2",
-  isRealUser: true,
-};
+export const MOCK_LOGIN_ACCOUNTS = [
+  {
+    label: "Teacher",
+    user: MOCK_AUTH_USERS.teacher,
+    password: TEACHERS[0].password || "demo123",
+  },
+  {
+    label: "Student",
+    user: MOCK_AUTH_USERS.student,
+    password: ALL_STUDENTS[0].password || "demo123",
+  },
+  {
+    label: "Admin",
+    user: MOCK_AUTH_USERS.admin,
+    password: ADMIN.password || "demo123",
+  },
+] as const;
+
+function getFallbackUser(pathname: string) {
+  if (pathname.startsWith("/teacher")) return MOCK_AUTH_USERS.teacher;
+  if (pathname.startsWith("/admin")) return MOCK_AUTH_USERS.admin;
+  return MOCK_AUTH_USERS.student;
+}
 
 export const saveAuth = (token: string, user: any) => {
   if (typeof window === "undefined") return;
@@ -62,9 +72,7 @@ export const getUser = () => {
     }
   }
 
-  const fallback = window.location.pathname.startsWith("/teacher")
-    ? DEFAULT_TEACHER
-    : DEFAULT_STUDENT;
+  const fallback = getFallbackUser(window.location.pathname);
 
   saveAuth(`mock_token_${fallback._id}`, fallback);
   return fallback;

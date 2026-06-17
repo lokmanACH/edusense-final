@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import TeacherSidebar from "@/components/Sidebar/TeacherSidebar";
+import AdminSidebar from "@/components/Sidebar/AdminSidebar";
 
 export default function DashboardLayout({
   children,
@@ -11,7 +11,7 @@ export default function DashboardLayout({
       <body className="antialiased bg-background text-primary">
         <div className="flex min-h-screen">
           {/* Sidebar */}
-          <TeacherSidebar />
+          <AdminSidebar />
           {/* Main Content */}
           <main className="flex-1 lg:ml-64 bg-background pt-16 lg:pt-0">
             {children}
